@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VARK 학습 유형 진단 - 초등학생용</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+            background-color: #f5f5f5;
+        }
+        * {
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState } = React;
+
+        const VARKTest = () => {
+          const [answers, setAnswers] = useState({});
+          const [showResult, setShowResult] = useState(false);
+          const [childName, setChildName] = useState('');
+
+          const questions = [
+            {
+              id: 1,
+              question: "새로운 게임이나 앱을 배울 때, 우리 아이는:",
+              options: [
+                { type: 'V', text: '그림이나 동영상 설명을 본다' },
+                { type: 'A', text: '누군가가 설명해주는 것을 듣는다' },
+                { type: 'R', text: '설명서나 안내문을 읽는다' },
+                { type: 'K', text: '일단 직접 해보면서 익힌다' }
+              ]
+            },
+            {
+              id: 2,
+              question: "학교에서 새로운 내용을 공부할 때, 우리 아이는:",
+              options: [
+                { type: 'V', text: '칠판에 그림이나 표가 있으면 이해를 잘한다' },
+                { type: 'A', text: '선생님의 설명을 듣고 이해한다' },
+                { type: 'R', text: '교과서나 노트를 읽으면서 이해한다' },
+                { type: 'K', text: '직접 실험하거나 활동하면서 이해한다' }
+              ]
+            },
+            {
+              id: 3,
+              question: "친구에게 우리 집 가는 길을 알려줄 때, 우리 아이는:",
+              options: [
+                { type: 'V', text: '지도나 그림을 그려서 보여준다' },
+                { type: 'A', text: '말로 설명해준다' },
+                { type: 'R', text: '글로 써서 준다' },
+                { type: 'K', text: '직접 함께 가면서 보여준다' }
+              ]
+            },
+            {
+              id: 4,
+              question: "시험공부를 할 때, 우리 아이는:",
+              options: [
+                { type: 'V', text: '마인드맵이나 그림, 도표로 정리한다' },
+                { type: 'A', text: '중얼거리며 소리 내어 읽거나 가족과 얘기하며 공부한다' },
+                { type: 'R', text: '교과서를 읽고 노트에 요약해서 쓴다' },
+                { type: 'K', text: '걸어 다니며 공부하거나 손으로 직접 써보며 외운다' }
+              ]
+            },
+            {
+              id: 5,
+              question: "처음 가는 장소를 기억할 때, 우리 아이는:",
+              options: [
+                { type: 'V', text: '건물의 모양이나 간판을 기억한다' },
+                { type: 'A', text: '누군가가 말해준 설명을 기억한다' },
+                { type: 'R', text: '장소 이름을 글자로 기억한다' },
+                { type: 'K', text: '그곳까지 가는 몸의 움직임을 기억한다' }
+              ]
+            },
+            {
+              id: 6,
+              question: "영어 단어를 외울 때, 우리 아이는:",
+              options: [
+                { type: 'V', text: '단어를 그림이나 이미지와 함께 본다' },
+                { type: 'A', text: '단어를 소리 내어 여러 번 읽는다' },
+                { type: 'R', text: '단어를 여러 번 써보면서 외운다' },
+                { type: 'K', text: '단어를 손으로 쓰거나 몸으로 표현하면서 외운다' }
+              ]
+            },
+            {
+              id: 7,
+              question: "선생님의 수업 중에, 우리 아이는:",
+              options: [
+                { type: 'V', text: '칠판이나 화면을 주의 깊게 본다' },
+                { type: 'A', text: '선생님의 말씀을 집중해서 듣는다' },
+                { type: 'R', text: '필기를 열심히 한다' },
+                { type: 'K', text: '가만히 앉아있기 힘들어하고 움직이고 싶어한다' }
+              ]
+            },
+            {
+              id: 8,
+              question: "책을 읽을 때, 우리 아이는:",
+              options: [
+                { type: 'V', text: '이야기를 머릿속으로 그림처럼 상상한다' },
+                { type: 'A', text: '마음속으로 소리를 들으며 읽는다' },
+                { type: 'R', text: '글자를 차근차근 읽는 것을 좋아한다' },
+                { type: 'K', text: '책 내용을 몸으로 흉내 내고 싶어한다' }
+              ]
+            },
+            {
+              id: 9,
+              question: "무언가를 조립하거나 만들 때, 우리 아이는:",
+              options: [
+                { type: 'V', text: '그림 설명서를 본다' },
+                { type: 'A', text: '누군가의 설명을 듣는다' },
+                { type: 'R', text: '글로 된 설명서를 읽는다' },
+                { type: 'K', text: '설명서 없이 일단 만들어본다' }
+              ]
+            },
+            {
+              id: 10,
+              question: "수학 문제를 풀 때, 우리 아이는:",
+              options: [
+                { type: 'V', text: '그림이나 도형을 그려서 이해한다' },
+                { type: 'A', text: '문제를 소리 내어 읽으며 생각한다' },
+                { type: 'R', text: '문제를 여러 번 읽고 식을 쓴다' },
+                { type: 'K', text: '손가락이나 구체물을 이용해 세어본다' }
+              ]
+            },
+            {
+              id: 11,
+              question: "새로운 친구를 사귈 때, 우리 아이는:",
+              options: [
+                { type: 'V', text: '친구의 얼굴이나 외모를 먼저 기억한다' },
+                { type: 'A', text: '친구의 목소리나 말투를 기억한다' },
+                { type: 'R', text: '친구 이름을 글자로 기억한다' },
+                { type: 'K', text: '친구와 함께 놀거나 활동하며 친해진다' }
+              ]
+            },
+            {
+              id: 12,
+              question: "여행이나 현장학습을 다녀온 후, 우리 아이는:",
+              options: [
+                { type: 'V', text: '본 것을 그림으로 그린다' },
+                { type: 'A', text: '경험을 가족에게 말로 설명한다' },
+                { type: 'R', text: '일기나 기록을 글로 쓴다' },
+                { type: 'K', text: '직접 경험한 것을 몸으로 다시 표현한다' }
+              ]
+            },
+            {
+              id: 13,
+              question: "과학 실험을 할 때, 우리 아이는:",
+              options: [
+                { type: 'V', text: '실험 과정 사진이나 동영상을 보고 싶어한다' },
+                { type: 'A', text: '선생님의 설명을 듣고 이해한다' },
+                { type: 'R', text: '실험 순서를 글로 읽고 이해한다' },
+                { type: 'K', text: '직접 실험 도구를 만져보고 실험한다' }
+              ]
+            },
+            {
+              id: 14,
+              question: "발표 준비를 할 때, 우리 아이는:",
+              options: [
+                { type: 'V', text: '그림이나 PPT를 만든다' },
+                { type: 'A', text: '발표 내용을 소리 내어 연습한다' },
+                { type: 'R', text: '발표 원고를 글로 작성한다' },
+                { type: 'K', text: '몸짓이나 시범을 준비한다' }
+              ]
+            },
+            {
+              id: 15,
+              question: "집중이 잘 되는 환경은:",
+              options: [
+                { type: 'V', text: '깔끔하고 정돈된 공간' },
+                { type: 'A', text: '조용하거나 음악이 흐르는 공간' },
+                { type: 'R', text: '책이나 자료가 많은 공간' },
+                { type: 'K', text: '자유롭게 움직일 수 있는 공간' }
+              ]
+            },
+            {
+              id: 16,
+              question: "취미 활동을 할 때, 우리 아이는:",
+              options: [
+                { type: 'V', text: '그림 그리기, 만들기, 영상 보기를 좋아한다' },
+                { type: 'A', text: '음악 듣기, 노래하기, 대화하기를 좋아한다' },
+                { type: 'R', text: '책 읽기, 글쓰기를 좋아한다' },
+                { type: 'K', text: '운동, 춤, 게임 등 몸을 움직이는 것을 좋아한다' }
+              ]
+            }
+          ];
+
+          const handleAnswerChange = (questionId, optionType) => {
+            setAnswers(prev => {
+              const currentAnswers = prev[questionId] || [];
+              if (currentAnswers.includes(optionType)) {
+                return {
+                  ...prev,
+                  [questionId]: currentAnswers.filter(t => t !== optionType)
+                };
+              } else {
+                return {
+                  ...prev,
+                  [questionId]: [...currentAnswers, optionType]
+                };
+              }
+            });
+          };
+
+          const calculateResults = () => {
+            const scores = { V: 0, A: 0, R: 0, K: 0 };
+            Object.values(answers).forEach(answerArray => {
+              answerArray.forEach(type => {
+                scores[type]++;
+              });
+            });
+            return scores;
+          };
+
+          const handleSubmit = () => {
+            const answeredQuestions = Object.keys(answers).length;
+            if (answeredQuestions < questions.length) {
+              alert(`${questions.length}개 질문 중 ${answeredQuestions}개만 답변하셨습니다. 모든 질문에 답변해주세요.`);
+              return;
+            }
+            setShowResult(true);
+            window.scrollTo(0, 0);
+          };
+
+          const scores = calculateResults();
+          const maxScore = Math.max(...Object.values(scores));
+          const dominantTypes = Object.keys(scores).filter(type => scores[type] === maxScore);
+
+          const typeInfo = {
+            V: {
+              name: '시각형 (Visual)',
+              color: '#E74C3C',
+              description: '그림, 도표, 색깔, 동영상으로 배우는 것을 좋아합니다',
+              tips: [
+                '마인드맵을 활용해 정보를 시각화하세요',
+                '형광펜으로 색깔별로 내용을 구분하세요',
+                '그림, 차트, 다이어그램을 활용하세요',
+                '학습 내용을 그림으로 표현해보세요',
+                '교육용 동영상 자료를 활용하세요'
+              ]
+            },
+            A: {
+              name: '청각형 (Auditory)',
+              color: '#3498DB',
+              description: '듣고 말하면서 배우는 것을 좋아합니다',
+              tips: [
+                '소리 내어 읽으며 공부하세요',
+                '학습 내용을 녹음해서 반복해서 들으세요',
+                '가족과 대화하며 공부한 내용을 설명하세요',
+                '오디오북이나 팟캐스트를 활용하세요',
+                '리듬이나 노래로 만들어 외우세요'
+              ]
+            },
+            R: {
+              name: '읽기/쓰기형 (Read/Write)',
+              color: '#27AE60',
+              description: '글을 읽고 쓰면서 배우는 것을 좋아합니다',
+              tips: [
+                '노트 필기를 꼼꼼히 하세요',
+                '학습 내용을 요약해서 써보세요',
+                '목록이나 체크리스트를 만드세요',
+                '다양한 책과 자료를 읽으세요',
+                '배운 내용으로 이야기를 만들어보세요'
+              ]
+            },
+            K: {
+              name: '운동감각형 (Kinesthetic)',
+              color: '#F39C12',
+              description: '몸을 움직이며 배우는 것을 좋아합니다',
+              tips: [
+                '직접 실험하고 만들어보세요',
+                '역할극이나 연극으로 표현해보세요',
+                '걸어 다니며 공부하세요',
+                '학습 내용을 몸으로 표현해보세요',
+                '모형이나 실물 자료를 활용하세요'
+              ]
+            }
+          };
+
+          const resetTest = () => {
+            setAnswers({});
+            setShowResult(false);
+            setChildName('');
+            window.scrollTo(0, 0);
+          };
+
+          if (showResult) {
+            const isMultiModal = dominantTypes.length > 1;
+            
+            return (
+              <div style={{ maxWidth: '800px', margin: '0 auto', padding: '20px', fontFamily: 'Arial, sans-serif' }}>
+                <div style={{ backgroundColor: '#F8F9FA', padding: '30px', borderRadius: '12px', marginBottom: '30px' }}>
+                  <h1 style={{ color: '#2C3E50', textAlign: 'center', marginBottom: '10px' }}>
+                    🎯 {childName || '우리 아이'}의 학습 유형 결과
+                  </h1>
+                  <p style={{ textAlign: 'center', color: '#7F8C8D', marginBottom: '30px' }}>
+                    VARK 학습 유형 진단 결과입니다
+                  </p>
+
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '15px', marginBottom: '30px' }}>
+                    {Object.entries(scores).map(([type, score]) => (
+                      <div key={type} style={{
+                        backgroundColor: 'white',
+                        padding: '20px',
+                        borderRadius: '8px',
+                        border: `3px solid ${dominantTypes.includes(type) ? typeInfo[type].color : '#E0E0E0'}`,
+                        textAlign: 'center'
+                      }}>
+                        <div style={{ fontSize: '32px', fontWeight: 'bold', color: typeInfo[type].color }}>
+                          {type}
+                        </div>
+                        <div style={{ fontSize: '28px', fontWeight: 'bold', marginTop: '10px' }}>
+                          {score}개
+                        </div>
+                        <div style={{ fontSize: '14px', color: '#7F8C8D', marginTop: '5px' }}>
+                          {typeInfo[type].name}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  {isMultiModal && (
+                    <div style={{
+                      backgroundColor: '#FFF3CD',
+                      border: '2px solid #FFC107',
+                      borderRadius: '8px',
+                      padding: '15px',
+                      marginBottom: '20px'
+                    }}>
+                      <strong>💡 복합형 학습자입니다!</strong>
+                      <p style={{ marginTop: '8px', marginBottom: '0' }}>
+                        {childName || '이 아이'}는 여러 가지 학습 방법을 효과적으로 사용할 수 있습니다.
+                      </p>
+                    </div>
+                  )}
+                </div>
+
+                <div style={{ marginBottom: '30px' }}>
+                  <h2 style={{ color: '#2C3E50', marginBottom: '20px' }}>
+                    주요 학습 유형 특징
+                  </h2>
+                  {dominantTypes.map(type => (
+                    <div key={type} style={{
+                      backgroundColor: 'white',
+                      border: `3px solid ${typeInfo[type].color}`,
+                      borderRadius: '12px',
+                      padding: '25px',
+                      marginBottom: '20px'
+                    }}>
+                      <div style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        marginBottom: '15px'
+                      }}>
+                        <div style={{
+                          width: '60px',
+                          height: '60px',
+                          backgroundColor: typeInfo[type].color,
+                          color: 'white',
+                          borderRadius: '50%',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          fontSize: '32px',
+                          fontWeight: 'bold',
+                          marginRight: '15px'
+                        }}>
+                          {type}
+                        </div>
+                        <div>
+                          <h3 style={{ margin: '0 0 5px 0', color: typeInfo[type].color }}>
+                            {typeInfo[type].name}
+                          </h3>
+                          <p style={{ margin: 0, color: '#7F8C8D' }}>
+                            {typeInfo[type].description}
+                          </p>
+                        </div>
+                      </div>
+
+                      <div style={{ marginTop: '20px' }}>
+                        <h4 style={{ color: '#2C3E50', marginBottom: '12px' }}>
+                          💡 효과적인 학습 방법
+                        </h4>
+                        <ul style={{ paddingLeft: '20px', lineHeight: '1.8' }}>
+                          {typeInfo[type].tips.map((tip, index) => (
+                            <li key={index} style={{ color: '#555', marginBottom: '8px' }}>
+                              {tip}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <div style={{
+                  backgroundColor: '#E8F5E9',
+                  border: '2px solid #4CAF50',
+                  borderRadius: '12px',
+                  padding: '20px',
+                  marginBottom: '20px'
+                }}>
+                  <h3 style={{ color: '#2E7D32', marginTop: '0' }}>
+                    📚 영어 학습 활용 팁
+                  </h3>
+                  <p style={{ marginBottom: '10px' }}>
+                    {childName || '아이'}의 학습 유형을 영어 공부에 활용해보세요:
+                  </p>
+                  <ul style={{ paddingLeft: '20px', lineHeight: '1.8', marginBottom: '0' }}>
+                    {dominantTypes.map(type => {
+                      const englishTips = {
+                        V: '그림 단어장, 영어 만화책, 교육용 영상 활용',
+                        A: '영어 노래, 오디오북, 말하기 연습, 듣기 반복',
+                        R: '영어 일기 쓰기, 단어장 만들기, 독서 노트 작성',
+                        K: '영어 게임, 역할극, 카드 게임, 몸으로 표현하며 학습'
+                      };
+                      return (
+                        <li key={type} style={{ color: '#1B5E20', marginBottom: '8px' }}>
+                          <strong style={{ color: typeInfo[type].color }}>{type}형:</strong> {englishTips[type]}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+
+                <div style={{ textAlign: 'center', marginTop: '30px' }}>
+                  <button
+                    onClick={resetTest}
+                    style={{
+                      backgroundColor: '#3498DB',
+                      color: 'white',
+                      border: 'none',
+                      padding: '15px 40px',
+                      fontSize: '16px',
+                      borderRadius: '8px',
+                      cursor: 'pointer',
+                      fontWeight: 'bold'
+                    }}
+                  >
+                    다시 검사하기
+                  </button>
+                </div>
+
+                <div style={{
+                  marginTop: '40px',
+                  padding: '20px',
+                  backgroundColor: '#F8F9FA',
+                  borderRadius: '8px',
+                  fontSize: '14px',
+                  color: '#7F8C8D',
+                  lineHeight: '1.6'
+                }}>
+                  <p style={{ margin: '0 0 10px 0' }}>
+                    ℹ️ <strong>안내사항:</strong>
+                  </p>
+                  <ul style={{ paddingLeft: '20px', margin: 0 }}>
+                    <li>이 검사는 VARK 모델을 기반으로 한 학습 선호도 진단입니다.</li>
+                    <li>학습 유형은 고정된 것이 아니며, 상황에 따라 다를 수 있습니다.</li>
+                    <li>모든 학습 방법을 골고루 경험하는 것이 중요합니다.</li>
+                    <li>이 결과는 참고용이며, 전문적인 학습 상담이 필요한 경우 전문가와 상담하세요.</li>
+                  </ul>
+                </div>
+              </div>
+            );
+          }
+
+          return (
+            <div style={{ maxWidth: '800px', margin: '0 auto', padding: '20px', fontFamily: 'Arial, sans-serif' }}>
+              <div style={{ backgroundColor: '#F8F9FA', padding: '30px', borderRadius: '12px', marginBottom: '30px' }}>
+                <h1 style={{ color: '#2C3E50', textAlign: 'center', marginBottom: '10px' }}>
+                  🎯 우리 아이 학습 유형 찾기
+                </h1>
+                <p style={{ textAlign: 'center', color: '#7F8C8D', marginBottom: '20px' }}>
+                  VARK 학습 유형 진단 (초등학생용 - 부모 체크)
+                </p>
+                
+                <div style={{ marginBottom: '20px' }}>
+                  <label style={{ display: 'block', marginBottom: '8px', color: '#2C3E50', fontWeight: 'bold' }}>
+                    자녀 이름 (선택사항)
+                  </label>
+                  <input
+                    type="text"
+                    value={childName}
+                    onChange={(e) => setChildName(e.target.value)}
+                    placeholder="예: 민수, 지은이"
+                    style={{
+                      width: '100%',
+                      padding: '12px',
+                      fontSize: '16px',
+                      border: '2px solid #E0E0E0',
+                      borderRadius: '8px',
+                      boxSizing: 'border-box'
+                    }}
+                  />
+                </div>
+
+                <div style={{ backgroundColor: 'white', padding: '20px', borderRadius: '8px', border: '1px solid #E0E0E0' }}>
+                  <h3 style={{ marginTop: 0, color: '#2C3E50' }}>이 검사는 무엇인가요?</h3>
+                  <p style={{ lineHeight: '1.6', color: '#555' }}>
+                    VARK는 4가지 학습 스타일을 나타냅니다:
+                  </p>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px', marginTop: '15px' }}>
+                    <div style={{ padding: '12px', backgroundColor: '#FFEBEE', borderRadius: '6px' }}>
+                      <strong style={{ color: '#E74C3C' }}>V (시각형)</strong>
+                      <div style={{ fontSize: '14px', color: '#666', marginTop: '4px' }}>
+                        그림, 도표로 학습
+                      </div>
+                    </div>
+                    <div style={{ padding: '12px', backgroundColor: '#E3F2FD', borderRadius: '6px' }}>
+                      <strong style={{ color: '#3498DB' }}>A (청각형)</strong>
+                      <div style={{ fontSize: '14px', color: '#666', marginTop: '4px' }}>
+                        듣고 말하며 학습
+                      </div>
+                    </div>
+                    <div style={{ padding: '12px', backgroundColor: '#E8F5E9', borderRadius: '6px' }}>
+                      <strong style={{ color: '#27AE60' }}>R (읽기/쓰기형)</strong>
+                      <div style={{ fontSize: '14px', color: '#666', marginTop: '4px' }}>
+                        읽고 쓰며 학습
+                      </div>
+                    </div>
+                    <div style={{ padding: '12px', backgroundColor: '#FFF3E0', borderRadius: '6px' }}>
+                      <strong style={{ color: '#F39C12' }}>K (운동감각형)</strong>
+                      <div style={{ fontSize: '14px', color: '#666', marginTop: '4px' }}>
+                        몸으로 익히며 학습
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div style={{ backgroundColor: '#E8F5E9', padding: '15px', borderRadius: '8px', marginTop: '15px' }}>
+                  <strong>✅ 체크 방법</strong>
+                  <ul style={{ paddingLeft: '20px', marginTop: '10px', marginBottom: '0', lineHeight: '1.6' }}>
+                    <li>평소 자녀의 모습을 떠올리며 체크해주세요</li>
+                    <li>여러 개를 선택해도 괜찮습니다</li>
+                    <li>정답은 없으니 솔직하게 체크해주세요</li>
+                  </ul>
+                </div>
+              </div>
+
+              {questions.map((q, index) => (
+                <div key={q.id} style={{
+                  backgroundColor: 'white',
+                  padding: '25px',
+                  borderRadius: '12px',
+                  marginBottom: '20px',
+                  boxShadow: '0 2px 8px rgba(0,0,0,0.1)'
+                }}>
+                  <h3 style={{
+                    color: '#2C3E50',
+                    marginTop: 0,
+                    marginBottom: '20px',
+                    fontSize: '18px'
+                  }}>
+                    {index + 1}. {q.question}
+                  </h3>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                    {q.options.map((option, optIndex) => {
+                      const isChecked = answers[q.id]?.includes(option.type) || false;
+                      const colors = {
+                        V: '#E74C3C',
+                        A: '#3498DB',
+                        R: '#27AE60',
+                        K: '#F39C12'
+                      };
+                      
+                      return (
+                        <label
+                          key={optIndex}
+                          style={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            padding: '15px',
+                            backgroundColor: isChecked ? `${colors[option.type]}15` : '#F8F9FA',
+                            border: `2px solid ${isChecked ? colors[option.type] : '#E0E0E0'}`,
+                            borderRadius: '8px',
+                            cursor: 'pointer',
+                            transition: 'all 0.2s'
+                          }}
+                        >
+                          <input
+                            type="checkbox"
+                            checked={isChecked}
+                            onChange={() => handleAnswerChange(q.id, option.type)}
+                            style={{
+                              width: '20px',
+                              height: '20px',
+                              marginRight: '12px',
+                              cursor: 'pointer',
+                              accentColor: colors[option.type]
+                            }}
+                          />
+                          <span style={{
+                            fontWeight: 'bold',
+                            color: colors[option.type],
+                            marginRight: '8px',
+                            fontSize: '16px'
+                          }}>
+                            {option.type}
+                          </span>
+                          <span style={{ color: '#555', flex: 1 }}>
+                            {option.text}
+                          </span>
+                        </label>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))}
+
+              <div style={{
+                position: 'sticky',
+                bottom: '20px',
+                textAlign: 'center',
+                padding: '20px',
+                backgroundColor: 'white',
+                borderRadius: '12px',
+                boxShadow: '0 4px 12px rgba(0,0,0,0.15)'
+              }}>
+                <div style={{ marginBottom: '15px', color: '#7F8C8D' }}>
+                  답변 완료: {Object.keys(answers).length} / {questions.length}
+                </div>
+                <button
+                  onClick={handleSubmit}
+                  style={{
+                    backgroundColor: '#27AE60',
+                    color: 'white',
+                    border: 'none',
+                    padding: '15px 50px',
+                    fontSize: '18px',
+                    borderRadius: '8px',
+                    cursor: 'pointer',
+                    fontWeight: 'bold',
+                    boxShadow: '0 4px 8px rgba(39,174,96,0.3)'
+                  }}
+                >
+                  결과 보기
+                </button>
+              </div>
+            </div>
+          );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<VARKTest />);
+    </script>
+</body>
+</html>
